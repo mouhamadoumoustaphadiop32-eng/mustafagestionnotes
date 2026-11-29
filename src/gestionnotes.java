@@ -35,16 +35,26 @@ public class gestionnotes {
         double moyenneAlgo = devoirAlgo * POIDS_DEVOIR + examenAlgo * POIDS_EXAMEN;
         double moyenneBd = devoirBd * POIDS_DEVOIR + examenBd * POIDS_EXAMEN;
         double moyenneAnglais = devoirAnglais * POIDS_DEVOIR + examenAnglais * POIDS_EXAMEN;
-
         // ===== ÉTAPE 6 : MOYENNE GÉNÉRALE =====
         int sommeCoefs = COEF_ALGO + COEF_BD + COEF_ANGLAIS;
         double moyenneGenerale = (moyenneAlgo * COEF_ALGO + moyenneBd * COEF_BD + moyenneAnglais * COEF_ANGLAIS) / sommeCoefs;
+        // Ligne vide pour aérer
+        System.out.println();
 
-        // ===== AFFICHAGE PROVISOIRE (POUR TESTER) =====
-        System.out.println("Brut : " + moyenneAlgo + " | " + moyenneBd + " | " + moyenneAnglais + " | " + moyenneGenerale);
+        // Affichage de l'identité (remis ici après les saisies)
         System.out.println("Étudiant : " + prenom + " " + nom + " (" + age + " ans)");
         System.out.println("Matricule : " + matricule);
 
+        // Ligne de tirets
+        System.out.println("--------------------------------");
+        System.out.printf("Algorithmique     (coef %d) : %.2f%n", COEF_ALGO, moyenneAlgo);
+        System.out.printf("Base de données   (coef %d) : %.2f%n", COEF_BD, moyenneBd);
+        System.out.printf("Anglais           (coef %d) : %.2f%n", COEF_ANGLAIS, moyenneAnglais);
+
+        // Ligne de tirets
+        System.out.println("--------------------------------");
+        // Moyenne générale
+        System.out.printf("Moyenne générale : %.2f / 20%n", moyenneGenerale);
     }
 }
 
